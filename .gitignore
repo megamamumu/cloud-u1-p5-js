@@ -1,0 +1,8 @@
+# Directorios y archivos de Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+*.tfplan.*
+.terraform.lock.hcl
