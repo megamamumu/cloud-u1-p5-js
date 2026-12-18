@@ -39,24 +39,23 @@ resource "aws_db_subnet_group" "mi-subnet-group" {
 }
 
 # ==========================================
-# RDS MULTI-AZ CLUSTER
+# RDS POSTGRESQL INSTANCE
 # ==========================================
-resource "aws_rds_cluster" "mi-cluster" {
-  cluster_identifier        = "mi-cluster-postgresql"
-  engine                    = "postgres"
-  engine_version            = "16"
-  db_cluster_instance_class = "db.c6gd.medium"
+resource "aws_db_instance" "mi-rds" {
+  identifier     = "mi-db-postgresql"
+  engine         = "postgres"
+  engine_version = "16"
+  instance_class = "db.t3.micro"
 
   # Almacenamiento
-  allocated_storage = 100
-  storage_type      = "io1"
-  iops              = 1000
+  allocated_storage = 20
+  storage_type      = "gp3"
 
   # Base de datos
-  database_name   = "midatabase"
-  master_username = "postgres"
-  master_password = "MiClave123456"
-  port            = 5432
+  db_name  = "midatabase"
+  username = "postgres"
+  password = "MiClave123456"
+  port     = 5432
 
   # Configuracion de red
   db_subnet_group_name = aws_db_subnet_group.mi-subnet-group.name
@@ -74,6 +73,6 @@ resource "aws_rds_cluster" "mi-cluster" {
   deletion_protection = false
 
   tags = {
-    Name = "Mi-Cluster-PostgreSQL"
+    Name = "Mi-DB-PostgreSQL"
   }
 }
